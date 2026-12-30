@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12304a">
+  <title>IDIF | مخزون مستودع الرياض</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">IDIF · WAREHOUSE</div>
+      <h1>مخزون مستودع الرياض</h1>
+      <p>عرض الكميات المتاحة وتحديث حركات المخزون</p>
+    </div>
+    <div class="header-actions">
+      <span id="connectionStatus" class="status">جارٍ الاتصال…</span>
+      <button id="loginOpen" class="button light">دخول المسؤول</button>
+      <button id="logout" class="button light hidden">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <div class="stat"><span>عدد الأصناف</span><strong id="itemCount">—</strong></div>
+      <div class="stat"><span>إجمالي الكميات</span><strong id="totalQty">—</strong></div>
+      <div class="stat"><span>آخر تحديث</span><strong id="lastUpdate">—</strong></div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="ابحث باسم المنتج أو الكود…" aria-label="بحث">
+      <select id="categoryFilter" aria-label="تصفية حسب التصنيف">
+        <option value="">كل التصنيفات</option>
+        <option value="doors">الأبواب</option>
+        <option value="accessories">إكسسوارات الأبواب</option>
+        <option value="panels">ألواح الساندوتش بانل</option>
+        <option value="spares">قطع الغيار</option>
+        <option value="other">أخرى</option>
+      </select>
+      <button id="refresh" class="button outline">تحديث</button>
+    </section>
+
+    <section id="adminPanel" class="admin-panel hidden">
+      <div class="section-heading">
+        <div><span class="eyebrow">ADMIN</span><h2>إدارة المخزون</h2></div>
+        <button id="addOpen" class="button primary">＋ إضافة صنف</button>
+      </div>
+      <p class="muted">التعديلات تسجل تلقائيًا في سجل الحركات.</p>
+    </section>
+
+    <section class="inventory-card">
+      <div class="section-heading">
+        <div><span class="eyebrow">LIVE INVENTORY</span><h2>الأصناف المتاحة</h2></div>
+        <span id="resultCount" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الصنف</th><th>الكود</th><th>التصنيف</th><th>الكمية</th><th>الوحدة</th><th>آخر تحديث</th><th class="admin-col">إجراءات</th></tr></thead>
+          <tbody id="inventoryBody"><tr><td colspan="7" class="empty">جارٍ تحميل المخزون…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty hidden">لا توجد أصناف مطابقة للبحث.</p>
+    </section>
+
+    <section id="historySection" class="inventory-card">
+      <div class="section-heading"><div><span class="eyebrow">ACTIVITY LOG</span><h2>آخر حركات المخزون</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ</th><th>الصنف</th><th>الحركة</th><th>الكمية</th><th>الرصيد بعد الحركة</th><th>ملاحظات</th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="6" class="empty">جارٍ تحميل السجل…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>بيانات المخزون مشتركة وتظهر لجميع من لديهم رابط التطبيق. التعديل متاح للمسؤول فقط.</footer>
+  </main>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" class="dialog-form">
+      <button type="button" class="close" data-close="loginDialog">×</button>
+      <h2>دخول مسؤول المخزون</h2>
+      <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username"></label>
+      <label>كلمة المرور<input id="password" type="password" required autocomplete="current-password"></label>
+      <button class="button primary" type="submit">تسجيل الدخول</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </dialog>
+
+  <dialog id="itemDialog">
+    <form id="itemForm" class="dialog-form">
+      <button type="button" class="close" data-close="itemDialog">×</button>
+      <h2 id="itemDialogTitle">إضافة صنف جديد</h2>
+      <input id="itemId" type="hidden">
+      <label>اسم الصنف<input id="itemName" required maxlength="120" placeholder="مثال: باب مفصلي 100 سم"></label>
+      <label>كود الصنف (اختياري)<input id="itemCode" maxlength="80"></label>
+      <div class="form-grid">
+        <label>التصنيف<select id="itemCategory" required>
+          <option value="doors">الأبواب</option><option value="accessories">إكسسوارات الأبواب</option>
+          <option value="panels">ألواح الساندوتش بانل</option><option value="spares">قطع الغيار</option><option value="other">أخرى</option>
+        </select></label>
+        <label>وحدة القياس<input id="itemUnit" required maxlength="30" placeholder="قطعة / م² / طقم"></label>
+      </div>
+      <label id="initialQtyWrap">الكمية الافتتاحية<input id="initialQty" type="number" min="0" step="0.01" value="0"></label>
+      <label>ملاحظات<textarea id="itemNotes" rows="2"></textarea></label>
+      <button class="button primary" type="submit">حفظ الصنف</button>
+      <p id="itemError" class="error"></p>
+    </form>
+  </dialog>
+
+  <dialog id="stockDialog">
+    <form id="stockForm" class="dialog-form">
+      <button type="button" class="close" data-close="stockDialog">×</button>
+      <h2 id="stockTitle">تعديل الكمية</h2>
+      <p id="stockItemName" class="muted"></p>
+      <input id="stockItemId" type="hidden">
+      <label>نوع الحركة<select id="movementType"><option value="in">إضافة للمخزون</option><option value="out">صرف من المخزون</option><option value="set">تعديل الرصيد إلى</option></select></label>
+      <label id="stockQtyLabel">الكمية<input id="stockQty" type="number" min="0.01" step="0.01" required></label>
+      <label>ملاحظات / سبب الحركة<input id="stockNote" maxlength="250" placeholder="مثال: استلام من المصنع أو صرف لمشروع"></label>
+      <button class="button primary" type="submit">تأكيد الحركة</button>
+      <p id="stockError" class="error"></p>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog">
+    <form method="dialog" class="dialog-form">
+      <h2>تأكيد حذف الصنف</h2><p id="confirmText"></p>
+      <div class="dialog-actions"><button class="button outline" value="cancel">إلغاء</button><button id="confirmDelete" class="button danger" value="ok">حذف الصنف</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
