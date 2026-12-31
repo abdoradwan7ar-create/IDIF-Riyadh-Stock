@@ -27,7 +27,7 @@ begin
       check (
         (door_type is null and width_mm is null and height_mm is null)
         or
-        (door_type is not null and width_mm > 0 and height_mm > 0)
+        (door_type is not null and width_mm is not null and height_mm is not null and width_mm > 0 and height_mm > 0)
       );
   end if;
 end $$;
