@@ -111,7 +111,6 @@ dialog::backdrop{background:#0c2335a8;backdrop-filter:blur(3px)}
     flex:0 0 auto
   }
   tbody td:first-child{grid-column:1/-1;font-size:13px}
-  tbody td:first-child::before{content:"الصنف"}
   tbody td:last-child{border-bottom:0}
   tbody td[colspan]{display:block;grid-column:1/-1;text-align:center}
   tbody td[colspan]::before{content:none}
