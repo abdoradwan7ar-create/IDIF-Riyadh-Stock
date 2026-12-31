@@ -106,6 +106,19 @@
       <input id="itemId" type="hidden">
       <label>اسم الصنف<input id="itemName" required maxlength="120" placeholder="مثال: باب مفصلي 100 سم"></label>
       <label>كود الصنف (اختياري)<input id="itemCode" maxlength="80"></label>
+      <div id="doorFields" class="door-fields hidden">
+        <label>نوع الباب<select id="doorType">
+          <option value="hinged">مفصلي - Hinged</option>
+          <option value="sliding">سحاب - Sliding</option>
+          <option value="swing">مروحة - Swing</option>
+          <option value="service">خدمة - Service</option>
+        </select></label>
+        <div class="form-grid">
+          <label>العرض (mm)<input id="doorWidth" type="number" min="1" step="1" placeholder="مثال: 1200"></label>
+          <label>الارتفاع (mm)<input id="doorHeight" type="number" min="1" step="1" placeholder="مثال: 2200"></label>
+        </div>
+        <p class="muted">أدخل الأبعاد بالمليمتر، مثال: 1200 × 2200 mm.</p>
+      </div>
       <div class="form-grid">
         <label>التصنيف<select id="itemCategory" required>
           <option value="doors">الأبواب</option><option value="accessories">إكسسوارات الأبواب</option>
