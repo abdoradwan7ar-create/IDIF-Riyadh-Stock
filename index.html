@@ -104,7 +104,7 @@
       <button type="button" class="close" data-close="itemDialog" aria-label="إغلاق">×</button>
       <h2 id="itemDialogTitle">إضافة صنف جديد</h2>
       <input id="itemId" type="hidden">
-      <label>اسم الصنف<input id="itemName" required maxlength="120" placeholder="مثال: باب مفصلي 100 سم"></label>
+      <label id="itemNameWrap">اسم الصنف<input id="itemName" required maxlength="120" placeholder="مثال: باب مفصلي 100 سم"></label>
       <label>كود الصنف (اختياري)<input id="itemCode" maxlength="80"></label>
       <div id="doorFields" class="door-fields hidden">
         <label>نوع الباب<select id="doorType">
@@ -124,7 +124,7 @@
           <option value="doors">الأبواب</option><option value="accessories">إكسسوارات الأبواب</option>
           <option value="panels">ألواح الساندوتش بانل</option><option value="spares">قطع الغيار</option><option value="other">أخرى</option>
         </select></label>
-        <label>وحدة القياس<input id="itemUnit" required maxlength="30" placeholder="قطعة / م² / طقم"></label>
+        <label id="itemUnitWrap">وحدة القياس<input id="itemUnit" required maxlength="30" placeholder="قطعة / م² / طقم"></label>
       </div>
       <label id="initialQtyWrap">الكمية الافتتاحية<input id="initialQty" type="number" min="0" step="0.01" value="0"></label>
       <label>ملاحظات<textarea id="itemNotes" rows="2"></textarea></label>
