@@ -35,7 +35,13 @@ $("search").addEventListener("input",render);$("categoryFilter").addEventListene
 $("loginOpen").onclick=()=>show("loginDialog");$("logout").onclick=async()=>{await db.auth.signOut();setAdmin(false)};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
 $("loginForm").onsubmit=async e=>{e.preventDefault();msg("loginError","");const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)msg("loginError","تعذر تسجيل الدخول: "+error.message);else close("loginDialog")};
-function toggleDoorFields(){ $("doorFields").classList.toggle("hidden",$("itemCategory").value!=="doors"); }
+function toggleDoorFields(){
+ const isDoor=$("itemCategory").value==="doors";
+ $("doorFields").classList.toggle("hidden",!isDoor);
+ $("itemNameWrap").classList.toggle("hidden",isDoor);
+ $("itemUnitWrap").classList.toggle("hidden",isDoor);
+ if(isDoor)$("itemUnit").value="قطعة";
+}
 $("itemCategory").addEventListener("change",toggleDoorFields);
 $("addOpen").onclick=()=>{ $("itemForm").reset();$("itemId").value="";$("initialQtyWrap").classList.remove("hidden");$("itemCategory").value="doors";toggleDoorFields();$("itemUnit").value="قطعة";$("itemDialogTitle").textContent="إضافة صنف جديد";msg("itemError","");show("itemDialog")};
 $("inventoryBody").onclick=async e=>{
