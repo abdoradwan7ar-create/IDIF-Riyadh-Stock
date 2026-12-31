@@ -19,6 +19,15 @@ GitHub Pages يستضيف الواجهة فقط. البيانات محفوظة �
 7. في SQL Editor نفّذ الأمر التالي بعد استبدال UUID:
    `insert into public.admin_users(user_id) values ('UUID-HERE');`
 
+## 1.1) تحديث قاعدة البيانات الحالية لدعم تفاصيل الأبواب
+إذا كان التطبيق مستخدمًا بالفعل وقاعدة البيانات أُنشئت سابقًا:
+1. افتح Supabase ثم SQL Editor.
+2. افتح ملف `migration_doors_mm.sql` من مستودع GitHub وانسخ محتواه كاملًا.
+3. الصقه في SQL Editor واضغط Run مرة واحدة.
+4. بعد نجاح التنفيذ، حدّث صفحة التطبيق.
+
+التحديث يضيف حقول نوع الباب والعرض والارتفاع بالمليمتر، ولا يحذف الأصناف الحالية أو سجل الحركات.
+
 ## 2) ربط التطبيق
 1. من Project Settings > API انسخ Project URL و anon/public key (أو publishable key).
 2. انسخ `config.example.js` وسمّ النسخة `config.js`.
