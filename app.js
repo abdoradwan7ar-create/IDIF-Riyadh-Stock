@@ -40,6 +40,11 @@ function toggleDoorFields(){
  $("doorFields").classList.toggle("hidden",!isDoor);
  $("itemNameWrap").classList.toggle("hidden",isDoor);
  $("itemUnitWrap").classList.toggle("hidden",isDoor);
+ // لا تجعل الحقول المخفية إجبارية؛ وإلا سيمنع المتصفح إرسال النموذج.
+ $("itemName").required=!isDoor;
+ $("itemUnit").required=!isDoor;
+ $("doorWidth").required=isDoor;
+ $("doorHeight").required=isDoor;
  if(isDoor)$("itemUnit").value="قطعة";
 }
 $("itemCategory").addEventListener("change",toggleDoorFields);
