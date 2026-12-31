@@ -2,9 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12304a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b59">
+  <meta name="description" content="متابعة مخزون مستودع IDIF الرياض">
   <title>IDIF | مخزون مستودع الرياض</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -12,26 +16,28 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <div class="eyebrow">IDIF · WAREHOUSE</div>
-      <h1>مخزون مستودع الرياض</h1>
-      <p>عرض الكميات المتاحة وتحديث حركات المخزون</p>
+    <div class="brand">
+      <div class="brand-mark" aria-label="IDIF">IDIF</div>
+      <div class="brand-copy">
+        <div class="eyebrow">INSULATED DOORS INDUSTRIAL FACTORY</div>
+        <h1>مخزون مستودع الرياض</h1>
+        <p>متابعة الكميات وحركة الأصناف أولاً بأول</p>
+      </div>
     </div>
     <div class="header-actions">
       <span id="connectionStatus" class="status">جارٍ الاتصال…</span>
-      <button id="loginOpen" class="button light">دخول المسؤول</button>
-      <button id="logout" class="button light hidden">تسجيل الخروج</button>
+      <button id="logout" class="button light hidden" type="button">تسجيل الخروج</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="summary">
+    <section class="summary" aria-label="ملخص المخزون">
       <div class="stat"><span>عدد الأصناف</span><strong id="itemCount">—</strong></div>
       <div class="stat"><span>إجمالي الكميات</span><strong id="totalQty">—</strong></div>
       <div class="stat"><span>آخر تحديث</span><strong id="lastUpdate">—</strong></div>
     </section>
 
-    <section class="toolbar">
+    <section class="toolbar" aria-label="البحث والتصفية">
       <input id="search" type="search" placeholder="ابحث باسم المنتج أو الكود…" aria-label="بحث">
       <select id="categoryFilter" aria-label="تصفية حسب التصنيف">
         <option value="">كل التصنيفات</option>
@@ -41,13 +47,13 @@
         <option value="spares">قطع الغيار</option>
         <option value="other">أخرى</option>
       </select>
-      <button id="refresh" class="button outline">تحديث</button>
+      <button id="refresh" class="button outline" type="button">↻ تحديث</button>
     </section>
 
     <section id="adminPanel" class="admin-panel hidden">
       <div class="section-heading">
         <div><span class="eyebrow">ADMIN</span><h2>إدارة المخزون</h2></div>
-        <button id="addOpen" class="button primary">＋ إضافة صنف</button>
+        <button id="addOpen" class="button primary" type="button">＋ إضافة صنف</button>
       </div>
       <p class="muted">التعديلات تسجل تلقائيًا في سجل الحركات.</p>
     </section>
@@ -75,12 +81,16 @@
         </table>
       </div>
     </section>
-    <footer>بيانات المخزون مشتركة وتظهر لجميع من لديهم رابط التطبيق. التعديل متاح للمسؤول فقط.</footer>
+    <footer>
+      <p>بيانات المخزون مشتركة وتظهر لجميع من لديهم رابط التطبيق. التعديل متاح للمسؤول فقط.</p>
+      <button id="loginOpen" class="login-link" type="button">دخول المسؤول</button>
+      <span class="footer-brand">IDIF · Riyadh Warehouse</span>
+    </footer>
   </main>
 
   <dialog id="loginDialog">
     <form id="loginForm" class="dialog-form">
-      <button type="button" class="close" data-close="loginDialog">×</button>
+      <button type="button" class="close" data-close="loginDialog" aria-label="إغلاق">×</button>
       <h2>دخول مسؤول المخزون</h2>
       <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username"></label>
       <label>كلمة المرور<input id="password" type="password" required autocomplete="current-password"></label>
@@ -91,7 +101,7 @@
 
   <dialog id="itemDialog">
     <form id="itemForm" class="dialog-form">
-      <button type="button" class="close" data-close="itemDialog">×</button>
+      <button type="button" class="close" data-close="itemDialog" aria-label="إغلاق">×</button>
       <h2 id="itemDialogTitle">إضافة صنف جديد</h2>
       <input id="itemId" type="hidden">
       <label>اسم الصنف<input id="itemName" required maxlength="120" placeholder="مثال: باب مفصلي 100 سم"></label>
@@ -112,7 +122,7 @@
 
   <dialog id="stockDialog">
     <form id="stockForm" class="dialog-form">
-      <button type="button" class="close" data-close="stockDialog">×</button>
+      <button type="button" class="close" data-close="stockDialog" aria-label="إغلاق">×</button>
       <h2 id="stockTitle">تعديل الكمية</h2>
       <p id="stockItemName" class="muted"></p>
       <input id="stockItemId" type="hidden">
